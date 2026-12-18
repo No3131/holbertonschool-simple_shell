@@ -1,0 +1,70 @@
+.TH SIMPLE_SHELL 1 "2026-12-18" "1.0" "User Commands"
+.SH NAME
+simple_shell \- simple UNIX command line interpreter
+.SH SYNOPSIS
+.B simple_shell
+[\fIfilename\fR]
+.SH DESCRIPTION
+.B simple_shell
+is a simple UNIX command line interpreter written in C.
+It reads commands from standard input and executes them.
+If a
+.I filename
+is given, commands are read from that file instead of standard input.
+In file mode no prompt is printed.
+.SH BUILT-INS
+.TP
+.B exit [\fISTATUS\fR]
+Exit the shell, optionally using the given exit status.
+.TP
+.B env
+Print the current environment.
+.TP
+.B setenv \fIVARIABLE VALUE\fR
+Create or update an environment variable.
+.TP
+.B unsetenv \fIVARIABLE\fR
+Remove an environment variable.
+.TP
+.B cd [\fIDIRECTORY\fR]
+Change the current working directory.
+With no argument, change to
+.BR HOME .
+Use
+.B cd -
+to change to
+.BR OLDPWD .
+.TP
+.B alias [\fINAME\fR[=\fIVALUE\fR] ...]
+Define or display aliases.
+.TP
+.B help [\fIBUILTIN\fR]
+Display help for the shell built-ins.
+.TP
+.B history
+Display the command history with line numbers.
+.SH OPERATORS
+Commands may be separated by
+.BR ; ,
+or combined with
+.B &&
+and
+.BR || .
+.SH VARIABLES
+The shell expands
+.BR $VARIABLE ,
+.B $?
+and
+.BR $$ .
+.SH EXIT STATUS
+The shell returns the exit status of the last command executed.
+The status is
+.B 127
+when a command is not found and
+.B 126
+when a command is found but cannot be executed.
+.SH SEE ALSO
+.BR sh (1),
+.BR bash (1)
+.SH AUTHOR
+Noam Vinguedassalom <noamvingue@gmail.com>

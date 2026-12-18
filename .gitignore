@@ -1,0 +1,5 @@
+hsh
+*.o
+.simple_shell_history
+TEST_SUITE/
+runchecker.bash
